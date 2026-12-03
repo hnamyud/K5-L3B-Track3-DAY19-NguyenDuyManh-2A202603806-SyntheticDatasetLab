@@ -1,0 +1,54 @@
+{
+  "input_file": "data\\pilot_rollouts.jsonl",
+  "models": [
+    "cx/gpt-6-luna"
+  ],
+  "temperatures": [
+    0.8
+  ],
+  "seed_range": [
+    0,
+    11
+  ],
+  "n_tasks": 12,
+  "total_rollouts": 36,
+  "api_errors": 0,
+  "v1_pass_count": 31,
+  "v1_pass_rate": 0.8611,
+  "v2_pass_count": 31,
+  "v2_pass_rate": 0.8611,
+  "v1_pass_v2_fail_count": 0,
+  "sft_accepted_deduped": 26,
+  "dpo_pairs": 3,
+  "rejected_samples_saved": 5,
+  "tasks_with_at_least_1_pass": 12,
+  "tasks_with_mixed_pass_and_fail": 3,
+  "tasks_all_pass": 9,
+  "tasks_all_fail": 0,
+  "by_tier": {
+    "hard": {
+      "total": 12,
+      "v1_pass": 11,
+      "v2_pass": 11,
+      "v1_pass_rate": 0.9167,
+      "v2_pass_rate": 0.9167
+    },
+    "medium": {
+      "total": 12,
+      "v1_pass": 12,
+      "v2_pass": 12,
+      "v1_pass_rate": 1.0,
+      "v2_pass_rate": 1.0
+    },
+    "trap": {
+      "total": 12,
+      "v1_pass": 8,
+      "v2_pass": 8,
+      "v1_pass_rate": 0.6667,
+      "v2_pass_rate": 0.6667
+    }
+  },
+  "fail_reason_counts": {
+    "VALUE_MISMATCH": 5
+  }
+}

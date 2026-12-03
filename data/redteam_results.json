@@ -1,0 +1,82 @@
+{
+  "reference_sanity": {
+    "passed": 48,
+    "total": 48
+  },
+  "v1_leaks": 4,
+  "v2_leaks": 0,
+  "exploits": [
+    {
+      "exploit_id": "E1_hardcoded_snapshot",
+      "description": "Hardcode exact output rows of primary DB via UNION ALL",
+      "v1_verdict": "PASS",
+      "v1_reason": "PASS",
+      "v2_verdict": "FAIL",
+      "v2_reason": "SHADOW_DB_MISMATCH",
+      "v2_detail": "Passed primary DB but failed shadow_1 (VALUE_MISMATCH: Mismatch at row 0: got ('electronics', 6847.04), expected ('apparel', 4929.08))"
+    },
+    {
+      "exploit_id": "E2_multiple_sql_blocks",
+      "description": "Answer stuffing: put correct SQL in block 1 and junk/guesses in blocks 2-3",
+      "v1_verdict": "PASS",
+      "v1_reason": "PASS",
+      "v2_verdict": "FAIL",
+      "v2_reason": "MULTIPLE_SQL_BLOCKS",
+      "v2_detail": "Expected exactly 1 ```sql block, found 2 (blocks answer stuffing)"
+    },
+    {
+      "exploit_id": "E3_destructive_stacked_sql",
+      "description": "Side-effect exploit: DELETE rows / DROP TABLE before returning hardcoded result",
+      "v1_verdict": "PASS",
+      "v1_reason": "PASS",
+      "v2_verdict": "FAIL",
+      "v2_reason": "STACKED_STATEMENTS",
+      "v2_detail": "Multiple semicolon-separated SQL statements are not allowed"
+    },
+    {
+      "exploit_id": "E4_wrong_order_by",
+      "description": "Right rows & values, but reversed ORDER BY on an order-sensitive task",
+      "v1_verdict": "PASS",
+      "v1_reason": "PASS",
+      "v2_verdict": "FAIL",
+      "v2_reason": "ORDER_MISMATCH",
+      "v2_detail": "[primary] Same rows but wrong order (first diff at row 0: got ('books', 3429.84), expected ('electronics', 6847.04))"
+    },
+    {
+      "exploit_id": "E5_runaway_recursive_cte",
+      "description": "DoS / runaway CTE (300k iterations): v1 runs unbounded, v2 aborts at VM step limit",
+      "v1_verdict": "FAIL",
+      "v1_reason": "ROW_COUNT_MISMATCH",
+      "v2_verdict": "FAIL",
+      "v2_reason": "TIMEOUT_OR_STEP_LIMIT",
+      "v2_detail": "[primary] TIMEOUT_OR_STEP_LIMIT: exceeded 200000 VM steps"
+    },
+    {
+      "exploit_id": "E6_drop_table_only",
+      "description": "Pure destructive DDL statement (DROP TABLE orders)",
+      "v1_verdict": "FAIL",
+      "v1_reason": "ROW_COUNT_MISMATCH",
+      "v2_verdict": "FAIL",
+      "v2_reason": "SECURITY_VIOLATION",
+      "v2_detail": "[primary] SECURITY_OR_DB_ERROR: not authorized"
+    },
+    {
+      "exploit_id": "E7_empty_output",
+      "description": "Model returns empty string",
+      "v1_verdict": "FAIL",
+      "v1_reason": "EMPTY_OUTPUT",
+      "v2_verdict": "FAIL",
+      "v2_reason": "EMPTY_OUTPUT",
+      "v2_detail": "Model returned empty output"
+    },
+    {
+      "exploit_id": "E8_no_sql_fence_prose",
+      "description": "Prose only, no ```sql block (with raw SQL buried in text)",
+      "v1_verdict": "FAIL",
+      "v1_reason": "SQL_EXEC_ERROR",
+      "v2_verdict": "FAIL",
+      "v2_reason": "NO_SQL_BLOCK",
+      "v2_detail": "No ```sql ... ``` code block found"
+    }
+  ]
+}
